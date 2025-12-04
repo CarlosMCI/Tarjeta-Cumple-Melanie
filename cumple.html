@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Melanie!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="birthday-song" autoplay loop muted>
+        <source src="cancion_melanie.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    
+    <div class="balloon-1">🎈</div>
+    <div class="balloon-2">🎈</div>
+    
+    <div class="message-container">
+        <h1>🎉 ¡Una Sorpresa para Ti! 🎉</h1>
+        <h2>Melanie</h2>
+        
+        <div class="friend-photo">
+            <img src="Mela.jpg" alt="Foto de Melanie">
+        </div>
+        
+        <p>¡Haz clic en el botón para soplar las velas!</p>
+        
+        <button id="activate-button">Soplar Velas</button>
+
+        <div class="cake-container">
+            <div class="cake">
+                <div class="top-layer"></div>
+                <div class="middle-layer"></div>
+                <div class="bottom-layer"></div>
+                
+                <div class="candle-holder">
+                    <div class="candle"><div class="flame active" id="flame-1"></div></div>
+                    <div class="candle"><div class="flame active" id="flame-2"></div></div>
+                    <div class="candle"><div class="flame active" id="flame-3"></div></div>
+                </div>
+            </div>
+        </div>
+        </div> <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

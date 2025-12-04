@@ -1,0 +1,207 @@
+:root {
+    --cake-pink: #f08080; 
+    --icing-white: #C9A0DC; /* ¡CAMBIADO A MORADO CLARO! */
+    --flame-yellow: #ffeb3b;
+    --flame-orange: #ff9800;
+    --secondary-pink: #f5e1f0; /* Ajuste sutil para que combine */
+    --accent-color: #ff4500; 
+}
+
+/* --- FONDO CON RAYAS DIAGONALES Y POSICIÓN BASE --- */
+body {
+    background-color: var(--secondary-pink); 
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            var(--secondary-pink) 0,
+            var(--secondary-pink) 20px,
+            #fce4ec 20px,
+            #fce4ec 40px
+        );
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Georgia', serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- CONTENEDOR DE MENSAJE (EL CUADRO BLANCO) --- */
+.message-container {
+    text-align: center;
+    color: #333;
+    z-index: 5; 
+    background-color: rgba(255, 255, 255, 0.9); 
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding-bottom: 70px; 
+}
+
+h1 { color: #e91e63; font-size: 3em; }
+
+.friend-photo {
+    margin: 20px auto;
+    width: 120px;
+    height: 120px;
+    border: 5px solid var(--accent-color); 
+    border-radius: 50%; 
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.friend-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+#activate-button {
+    padding: 10px 20px;
+    /* CLAVE: Ajuste del margen para compensar las velas */
+    margin: 15px auto 40px; 
+    background-color: #ff69b4; 
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+#activate-button:hover {
+    background-color: #ff85c1;
+}
+
+/* --- ESTILOS DEL PASTEL (POSICIÓN ESTABLE DEFINITIVA) --- */
+.cake-container {
+    margin: 30px auto 0; 
+    position: relative;
+    width: 250px;
+    animation: appear 1.5s ease-out forwards;
+    transform: translateY(200px); 
+    opacity: 0;
+    z-index: 10; 
+}
+
+@keyframes appear {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.cake { 
+    position: relative; 
+    width: 100%; 
+    box-sizing: border-box; 
+    margin: 0; 
+}
+
+.bottom-layer, .middle-layer, .top-layer {
+    width: 100%;
+    background-color: var(--cake-pink);
+    border-radius: 5px;
+    box-sizing: border-box; 
+    border: none;
+    position: relative;
+}
+
+.bottom-layer, .middle-layer {
+    border: 3px solid #c2185b;
+}
+
+.bottom-layer { height: 60px; z-index: 1; }
+.middle-layer { height: 40px; margin-top: -3px; z-index: 2; }
+
+/* CAPA SUPERIOR (GLASEADO MORADO) */
+.top-layer { 
+    height: 20px; 
+    margin-top: -3px;
+    background-color: var(--icing-white); /* Usa el color morado */
+    border-radius: 50% / 10px;
+    box-shadow: none; 
+    position: relative;
+    z-index: 3; 
+}
+
+/* --- VELAS Y LLAMAS (POSICIÓN FIJA SOBRE EL GLASEADO) --- */
+.candle-holder {
+    display: flex;
+    justify-content: space-around;
+    width: 60%;
+    
+    position: absolute; 
+    
+    /* Valor ajustado para que se siente justo encima del glaseado */
+    top: -30px; 
+    
+    left: 50%;
+    transform: translateX(-50%); 
+    z-index: 10; 
+}
+
+.candle { width: 8px; height: 30px; background-color: rgba(104, 7, 194, 0.836); border-radius: 2px; }
+
+.flame {
+    width: 6px; height: 15px;
+    background: radial-gradient(circle at 50% 0, var(--flame-yellow) 0%, var(--flame-orange) 100%);
+    border-radius: 50% 50% 30% 30%;
+    margin: -10px auto 0;
+    opacity: 0; 
+    transform: scale(0);
+    transition: all 0.8s ease-out; 
+}
+
+.flame.active {
+    opacity: 1; transform: scale(1); animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { box-shadow: 0 0 5px 2px var(--flame-yellow); opacity: 0.8; }
+    to { box-shadow: 0 0 7px 3px var(--flame-orange); opacity: 1; }
+}
+
+/* --- GLOBOS FLOTANTES --- */
+.balloon-1, .balloon-2 {
+    position: absolute;
+    font-size: 4em;
+    animation: float 10s ease-in-out infinite;
+    z-index: 1;
+}
+
+.balloon-1 {
+    top: 80%;
+    left: 5%;
+    animation-delay: 1s;
+    transform: rotate(-15deg);
+}
+
+.balloon-2 {
+    top: 70%;
+    right: 5%;
+    animation-delay: 3s;
+    transform: rotate(10deg);
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(5deg); opacity: 0.8; }
+    50% { transform: translateY(-50vh) rotate(-5deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(5deg); opacity: 0.8; }
+}
+
+/* --- CONFETI --- */
+.confetti-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9;
+}
+
+.confetti {
+    position: absolute; width: 10px; height: 10px; background-color: #ffd700; border-radius: 50%; opacity: 0;
+    animation: confetti-fall 2s linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
